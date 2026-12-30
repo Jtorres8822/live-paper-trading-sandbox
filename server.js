@@ -8,6 +8,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const research = require('./research-api');
+const screener = require('./screener');
 
 const PORT = +process.env.PORT || 3000;
 const POLL_MS = +process.env.POLL_MS || 3000;
@@ -181,6 +182,9 @@ const server = http.createServer(async (req, res) => {
       });
       return send(res, 200, data);
     }
+    if (u.pathname.startsWith('/api/screener/')) {
+      return screener.handle(u, req, (code, body) => send(res, code, body)).catch(e => send(res, 502, { error: e.message }));
+    }
     if (u.pathname.startsWith('/api/research/')) {
       return research(u, (code, body) => send(res, code, body), cached, v => syms(v)[0]);
     }
@@ -217,4 +221,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+if (process.env.SCREENER !== 'off') screener.start();
 server.listen(PORT, HOST, () => console.log(`Paper trading sandbox v${VERSION} running at http://${HOST || 'localhost'}:${PORT}  (quotes every ${POLL_MS / 1000}s)`));

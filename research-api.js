@@ -109,3 +109,6 @@ module.exports = async function research(u, send, cached, symOf) {
     return send(502, { error: e.message });
   }
 };
+
+module.exports.quoteSummary = quoteSummary;
+module.exports.flat = flat;

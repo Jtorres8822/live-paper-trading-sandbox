@@ -578,11 +578,17 @@ function wireSearch() {
 
 // ---------- routing ----------
 function route() {
-  const r = location.hash === '#research';
-  $('tradeView').hidden = r; $('researchView').hidden = !r;
-  $('tabTrade').setAttribute('aria-current', r ? 'false' : 'page'); $('tabResearch').setAttribute('aria-current', r ? 'page' : 'false');
-  document.title = r ? 'Research · Live paper trading sandbox' : 'Live paper trading sandbox';
-  if (r) { if (!built) { build(); load(sym); } else if (D) requestAnimationFrame(drawAll); }
+  const h = location.hash, r = h.startsWith('#research'), t = h === '#top10';
+  const want = r && h.split('/')[1] ? decodeURIComponent(h.split('/')[1]).toUpperCase() : null;
+  $('tradeView').hidden = r || t; $('researchView').hidden = !r; $('top10View').hidden = !t;
+  $('tabTrade').setAttribute('aria-current', r || t ? 'false' : 'page'); $('tabResearch').setAttribute('aria-current', r ? 'page' : 'false'); $('tabTop10').setAttribute('aria-current', t ? 'page' : 'false');
+  document.title = r ? 'Research · Live paper trading sandbox' : t ? 'Top 10 to watch · Live paper trading sandbox' : 'Live paper trading sandbox';
+  if (t) window.top10Show?.();
+  if (r) {
+    if (!built) { build(); load(want || sym); }
+    else if (want && want !== D?.symbol) load(want);
+    else if (D) requestAnimationFrame(drawAll);
+  }
 }
 addEventListener('hashchange', route);
 route();

@@ -9,7 +9,7 @@ VERSION=$(node -p "require('./package.json').version")
 NOTES=${NOTES:-"Version $VERSION"}
 bash macos/build.sh
 STAGE=build/update; rm -rf "$STAGE"; mkdir -p "$STAGE/app"
-cp server.js research-api.js package.json "$STAGE/app/"; cp -R public "$STAGE/app/public"
+cp server.js research-api.js screener.js package.json "$STAGE/app/"; cp -R public "$STAGE/app/public"
 rm -f dist/app-update.zip
 (cd "$STAGE" && ditto -c -k --keepParent app ../../dist/app-update.zip)
 (cd dist && shasum -a 256 app-update.zip > app-update.zip.sha256)

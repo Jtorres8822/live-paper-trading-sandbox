@@ -37,7 +37,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/app"
 cp "$BUILD/$EXE" "$APP/Contents/MacOS/$EXE"
 cp "$BUILD/AppIcon.icns" "$APP/Contents/Resources/"
 cp "$NODE_BIN" "$APP/Contents/Resources/node"
-cp server.js research-api.js package.json "$APP/Contents/Resources/app/"
+cp server.js research-api.js screener.js package.json "$APP/Contents/Resources/app/"
 cp -R public "$APP/Contents/Resources/app/public"
 date +%s > "$APP/Contents/Resources/app/BUILD"
 cat > "$APP/Contents/Info.plist" <<PLIST

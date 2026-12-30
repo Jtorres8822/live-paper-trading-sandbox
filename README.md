@@ -34,6 +34,21 @@ Then open http://localhost:3000
 
 Settings (optional environment variables): `PORT` (default 3000), `POLL_MS` (default 3000).
 
+## Top 10 tab
+
+A daily screen of about 200 US stocks: a core list of large companies, plus Yahoo's trending and most-active lists, plus every company named in a recent SEC 13D or merger filing. It scores them on public signals and lists the 10 with the most kinds of buy signal. Every point of a stock's score has a reason you can click through to:
+
+| Signal | Source |
+| --- | --- |
+| Insider purchases of $500 or more (Form 4) and the net of insider buying vs selling | Yahoo Finance insider data |
+| A new 5%+ stake by one investor (Schedule 13D) | SEC EDGAR full-text search |
+| Merger agreements (8-K) and deal headlines | SEC EDGAR, Yahoo news |
+| Analyst upgrades, downgrades and raised price targets (last 30 days) | Yahoo Finance |
+| Earnings beats and misses | Yahoo Finance |
+| Trend (50- and 200-day averages), 3-month momentum, overheated RSI | Daily prices |
+
+Negative signals (downgrades, misses, lawsuits, heavy insider selling) subtract points. The list rebuilds automatically on the first visit after 6 am Eastern each trading day, or with **Refresh now**. Each day's list is saved, and the **Track record** compares every past list with the S&P 500 using live prices, broken down by signal type, so you can see which signals actually paid off. It's a data screen for the sandbox, not investment advice.
+
 ## Mac app
 
 Download `Paper-Trading-Sandbox-mac.zip` from the latest release, unzip it, and drag **Paper Trading Sandbox** to Applications. Node and the server are bundled inside, so nothing else needs installing. Prices update live, and your portfolio is saved in `~/Library/Application Support/Paper Trading Sandbox/portfolio.json`.
