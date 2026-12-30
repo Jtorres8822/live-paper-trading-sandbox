@@ -1,0 +1,13 @@
+{
+  "name": "live-paper-trading-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trade real stocks at live prices with $1,000 of pretend money.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:mac": "bash macos/build.sh",
+    "release:mac": "bash macos/release.sh"
+  },
+  "engines": { "node": ">=18" }
+}
